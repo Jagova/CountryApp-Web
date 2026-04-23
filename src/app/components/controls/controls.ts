@@ -1,0 +1,19 @@
+import { Component, output } from '@angular/core';
+
+@Component({
+  selector: 'app-controls',
+  imports: [],
+  templateUrl: './controls.html',
+  styleUrl: './controls.css',
+})
+export class Controls {
+
+  sortByName = output<void>();
+  sortByPopulation = output<void>();
+
+  onButtonClick(): void {
+    this.sortByName.emit();
+    console.log("Evento en el hijo");
+
+  }
+}

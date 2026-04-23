@@ -1,0 +1,9 @@
+<app-controls (sortByName)="orderByName()" (sortByPopulation)="orderByPopulation()"></app-controls>
+
+<a href="/ejemplo.pdf" target="_blank">propuesta</a>
+
+<div class="container">
+    @for(country of countries(); track country.name){
+    <app-country-card [country]="country"></app-country-card>
+    }
+</div>
