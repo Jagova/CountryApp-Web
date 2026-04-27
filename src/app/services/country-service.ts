@@ -9,17 +9,12 @@ import { AuthService } from './auth-service';
 export class CountryService {
 
   private http = inject(HttpClient);
-  private authService = inject(AuthService);
 
   title = signal("Hola a todos");
 
   private _countries = signal<Country[]>([]);
 
   public countries = this._countries.asReadonly();
-
-  constructor() {
-    this.fetchCountries();
-  }
 
   fetchCountries(): void {
     this.http.get<Country[]>("http://localhost:8081/api/countries").subscribe({

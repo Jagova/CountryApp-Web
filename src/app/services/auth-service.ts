@@ -43,4 +43,11 @@ export class AuthService {
       )
 
   }
+
+  logout() {
+    this._token.set(null);
+    localStorage.removeItem("token");
+    this.router.navigate(['/login']);
+
+  }
 }

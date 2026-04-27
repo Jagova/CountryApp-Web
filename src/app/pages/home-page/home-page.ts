@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Content } from '../../components/content/content';
 import { Country } from '../../interfaces/country.interface';
 import { Controls } from '../../components/controls/controls';
@@ -11,7 +11,7 @@ import { CountryService } from '../../services/country-service';
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
-export class HomePage {
+export class HomePage implements OnInit, OnDestroy {
 
   countryService = inject(CountryService);
 
@@ -26,4 +26,11 @@ export class HomePage {
     this.countryService.orderByPopulation();
   }
 
+  ngOnInit(): void {
+    this.countryService.fetchCountries();
+  }
+
+  ngOnDestroy(): void {
+    
+  }
 }
