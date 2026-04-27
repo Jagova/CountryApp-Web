@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environments';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +25,7 @@ export class AuthService {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    this.http.post<any>('http://localhost:8081/api/auth/login',
+    this.http.post<any>( `${environment.apiUrl}/api/auth/login`,
       { username, password }).subscribe(
         {
           next: (response: any) => {

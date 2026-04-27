@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Country } from '../interfaces/country.interface';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from './auth-service';
+import { environment } from '../../environments/environments';
 
 @Injectable({
   providedIn: 'root',
@@ -17,7 +18,7 @@ export class CountryService {
   public countries = this._countries.asReadonly();
 
   fetchCountries(): void {
-    this.http.get<Country[]>("http://localhost:8081/api/countries").subscribe({
+    this.http.get<Country[]>(`${environment.apiUrl}/api/countries`).subscribe({
       next: (response: Country[]) => {
         this._countries.set(response);
       },
